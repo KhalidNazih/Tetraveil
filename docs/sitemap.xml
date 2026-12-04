@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://khalidnazih.github.io/Tetraveil/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://khalidnazih.github.io/Tetraveil/guides/block-prompt-injected-github-repo-deletion.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://khalidnazih.github.io/Tetraveil/guides/tetraveil-vs-cilium-kyverno-tetragon.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://khalidnazih.github.io/Tetraveil/guides/tetraveil-vs-agentgateway.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>

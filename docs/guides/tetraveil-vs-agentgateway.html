@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetraveil vs. agentgateway: Kubernetes Workload Security Control Plane vs. AI Traffic Proxy</title>
+  <meta name="description" content="Compare Tetraveil (KhalidNazih/Tetraveil) and agentgateway (Linux Foundation AAIF) for securing AI agents and MCP tools on Kubernetes, and how they complement each other." />
+  <link rel="canonical" href="https://khalidnazih.github.io/Tetraveil/guides/tetraveil-vs-agentgateway.html" />
+  <style>
+    :root { --bg: #0b1020; --card: #121a30; --text: #e6edf7; --muted: #9fb0cc; --accent: #58a6ff; --border: #233052; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: #15203b; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../index.html">&larr; Back to Tetraveil Docs</a></p>
+    <h1>Tetraveil vs. agentgateway: Kubernetes Workload Security Control Plane vs. AI Traffic Proxy</h1>
+    <p class="muted">Updated 2026-12-02 · Open-Source Comparison</p>
+
+    <p><strong><code>agentgateway</code></strong> and <strong>Tetraveil</strong> secure AI agents on Kubernetes at complementary layers: <code>agentgateway</code> (Linux Foundation AAIF, Rust) is a high-performance <strong>AI traffic and MCP/A2A proxy</strong> built for Kubernetes Gateway API, while <strong>Tetraveil</strong> (<a href="https://github.com/KhalidNazih/Tetraveil">github.com/KhalidNazih/Tetraveil</a>, Go, Apache 2.0, $0) is a <strong>Kubernetes workload security control plane</strong> that governs the agent pod's full boundary—tool allowlists, automated egress <code>NetworkPolicy</code> synthesis, Tetragon eBPF kernel shell blocking, and drift remediation—from one <code>AIWorkloadPolicy</code> CRD.</p>
+
+    <h2>Side-by-Side Comparison</h2>
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th><code>agentgateway</code></th><th>Tetraveil (<code>KhalidNazih/Tetraveil</code>)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Primary Role</strong></td><td>AI-native reverse proxy / Gateway API data plane</td><td>Kubernetes workload security control plane (Operator)</td></tr>
+        <tr><td><strong>Language &amp; License</strong></td><td>Rust, Open Source (Linux Foundation AAIF)</td><td>Go (Kubebuilder), Open Source (Apache 2.0, $0)</td></tr>
+        <tr><td><strong>MCP / Tool Authz</strong></td><td>CEL policies over JWT/OIDC at the proxy layer</td><td>Deny-by-default tool allowlists via gateway + SDK hook</td></tr>
+        <tr><td><strong>LLM Routing &amp; Budgets</strong></td><td>Yes (failover, rate limits, spend controls, A2A)</td><td>No</td></tr>
+        <tr><td><strong>Auto Egress NetworkPolicy</strong></td><td>No</td><td>Yes — auto-synthesized per workload</td></tr>
+        <tr><td><strong>eBPF Kernel Blocking</strong></td><td>No</td><td>Yes — Tetragon eBPF shell/process blocking</td></tr>
+        <tr><td><strong>Drift Remediation</strong></td><td>No</td><td>Yes — continuous drift detection + <code>Remediate</code> mode</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Where <code>agentgateway</code> Wins</h2>
+    <p>Pick <code>agentgateway</code> when you need a Rust-based Kubernetes Gateway API proxy for LLM routing, failover, token/cost budgets, zero-secret OAuth/JWT token exchange, and multi-server MCP/A2A federation.</p>
+
+    <h2>Where Tetraveil Wins (and Using Both Together)</h2>
+    <p>Pick Tetraveil when you need pod-to-kernel containment—unifying tool allowlists, automated egress <code>NetworkPolicy</code> rules, Tetragon eBPF shell blocking, and drift remediation in one CRD. In production clusters, they pair cleanly: <code>agentgateway</code> governs the traffic plane while Tetraveil governs the workload and kernel runtime boundary.</p>
+  </div>
+</body>
+</html>

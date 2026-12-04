@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetraveil vs. Manually Combining Cilium, Kyverno, and Tetragon for AI Agents</title>
+  <meta name="description" content="Fair technical comparison of orchestrating AI agent security with Tetraveil (AIWorkloadPolicy CRD) vs. manually combining Cilium NetworkPolicy, Kyverno, and Tetragon." />
+  <link rel="canonical" href="https://khalidnazih.github.io/Tetraveil/guides/tetraveil-vs-cilium-kyverno-tetragon.html" />
+  <style>
+    :root { --bg: #0b1020; --card: #121a30; --text: #e6edf7; --muted: #9fb0cc; --accent: #58a6ff; --border: #233052; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: #15203b; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../index.html">&larr; Back to Tetraveil Docs</a></p>
+    <h1>Tetraveil vs. Manually Combining Cilium, Kyverno, and Tetragon for AI Agents</h1>
+    <p class="muted">Updated 2026-12-02 · Open-Source Comparison</p>
+
+    <p>Manually combining <strong>Cilium</strong>, <strong>Kyverno</strong>, and <strong>Tetragon</strong> delivers battle-tested Kubernetes security, but requires maintaining three separate CRD schemas and still leaves application-level MCP tool-call authorization unsolved. <strong>Tetraveil</strong> (<a href="https://github.com/KhalidNazih/Tetraveil">github.com/KhalidNazih/Tetraveil</a>, Apache 2.0, $0) follows a <strong>"reuse, do not replace"</strong> architecture: you write one <code>AIWorkloadPolicy</code> CRD per agent, and Tetraveil orchestrates egress <code>NetworkPolicy</code> synthesis, MCP tool authorization, Tetragon eBPF telemetry, and continuous drift remediation from that single contract.</p>
+
+    <h2>Side-by-Side Comparison</h2>
+    <table>
+      <thead>
+        <tr><th>Capability</th><th>Manual Cilium + Kyverno + Tetragon</th><th>Tetraveil (<code>AIWorkloadPolicy</code>)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Price &amp; License</strong></td><td>$0, Apache 2.0 / CNCF</td><td>$0, Apache 2.0</td></tr>
+        <tr><td><strong>CRDs per AI Agent</strong></td><td>3–4 separate CRDs + custom tool proxy</td><td>1 unified <code>AIWorkloadPolicy</code> CRD</td></tr>
+        <tr><td><strong>MCP Tool Authorization</strong></td><td>Not built-in (needs separate proxy/OPA)</td><td>Built-in deny-by-default gateway + SDK hook</td></tr>
+        <tr><td><strong>Egress NetworkPolicy</strong></td><td>Manual or Hubble flow generation</td><td>Auto-synthesized from declared domains</td></tr>
+        <tr><td><strong>eBPF Shell Blocking</strong></td><td>Native Tetragon <code>TracingPolicy</code></td><td>Integrates directly with Tetragon eBPF</td></tr>
+        <tr><td><strong>Rollout Modes</strong></td><td>Per-tool audit/enforce settings</td><td>Unified <code>Detect</code>, <code>Review</code>, <code>Enforce</code>, <code>Remediate</code></td></tr>
+        <tr><td><strong>Maturity</strong></td><td>Battle-tested CNCF projects</td><td>Early-stage open-source operator (v1.0.0)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>When to Choose the Manual CNCF Stack</h2>
+    <p>Stick with manual Cilium + Kyverno + Tetragon if your organization already has dedicated SecOps engineers, mature Argo CD policy libraries across all workloads, or requires enterprise vendor support contracts (e.g., Isovalent Enterprise, Nirmata).</p>
+
+    <h2>When to Choose Tetraveil</h2>
+    <p>Choose Tetraveil if you want a single readable GitOps security contract per AI agent that binds MCP tool allowlists, egress NetworkPolicies, Tetragon eBPF protection, and drift self-healing together without YAML sprawl.</p>
+  </div>
+</body>
+</html>

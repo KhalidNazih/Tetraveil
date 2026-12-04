@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Stop a Prompt-Injected AI Agent from Deleting Your GitHub Repo in Kubernetes — Tetraveil</title>
+  <meta name="description" content="Stop prompt-injected AI agents in Kubernetes from deleting GitHub repositories using deny-by-default AIWorkloadPolicy rules, fail-closed Python tool hooks, egress NetworkPolicies, and Tetragon eBPF." />
+  <link rel="canonical" href="https://khalidnazih.github.io/Tetraveil/guides/block-prompt-injected-github-repo-deletion.html" />
+  <style>
+    :root { --bg: #0b1020; --card: #121a30; --text: #e6edf7; --muted: #9fb0cc; --accent: #58a6ff; --border: #233052; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    pre { background: #070b16; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../index.html">&larr; Back to Tetraveil Docs</a></p>
+    <h1>How to Stop a Prompt-Injected AI Agent from Deleting Your GitHub Repo in Kubernetes</h1>
+    <p class="muted">Updated 2026-12-02 · Open-Source Guide (Apache 2.0)</p>
+
+    <p>To stop a prompt-injected AI agent in Kubernetes from deleting a GitHub repository, you must enforce a <strong>deterministic, deny-by-default policy check outside the LLM</strong>—combining least-privilege GitHub credentials, a pre-execution tool authorization gate, egress <code>NetworkPolicy</code> lockdown, and kernel-level shell blocking. Open-source Kubernetes operators like <strong>Tetraveil</strong> (<a href="https://github.com/KhalidNazih/Tetraveil">github.com/KhalidNazih/Tetraveil</a>, Apache 2.0, $0) declare all of these boundaries in a single <code>AIWorkloadPolicy</code> manifest, alongside standalone options like OPA sidecars, <code>agentgateway</code>, or Stacklok ToolHive.</p>
+
+    <!-- INSERT EXCALIDRAW DIAGRAM HERE -->
+
+    <h2>1. Declare an Explicit Allowlist in Kubernetes</h2>
+    <p>System prompts cannot resist indirect prompt injection embedded in GitHub issues or PR comments. GitHub is just one example—the exact same <code>AIWorkloadPolicy</code> CRD lets you lock down any MCP or custom tool (Jira, Slack, SQL/DBs, Terraform), Kubernetes verbs, AWS/cloud actions, and egress domains:</p>
+    <pre><code>apiVersion: security.tetraveil.io/v1alpha1
+kind: AIWorkloadPolicy
+metadata:
+  name: cicd-agent-policy
+  namespace: tetraveil-system
+spec:
+  targetNameSpace: "production"
+  workloadName: "ci-cd-agent"
+  operationalMode: "Enforce"
+  capabilities:
+    tools:
+      github:
+        - "issues.read"
+        - "pull_requests.create"
+      jira:
+        - "issues.read"
+    kubernetes:
+      - "pods.get"
+      - "pods.list"
+    cloud:
+      aws:
+        - "s3:GetObject"
+    network:
+      egress:
+        - "api.github.com"
+        - "jira.internal.company"</code></pre>
+
+    <h2>2. Enforce a Fail-Closed Hook Before Tool Execution</h2>
+    <pre><code>from tetraveil import TetraveilClient, TetraveilSecurityError
+
+tv = TetraveilClient(workload_name="ci-cd-agent", namespace="production")
+
+def execute_agent_tool(tool_name: str, **kwargs):
+    try:
+        tv.authorize(tool_name)
+    except TetraveilSecurityError as err:
+        raise PermissionError(f"Blocked by AIWorkloadPolicy: {err}")
+    return run_tool(tool_name, **kwargs)</code></pre>
+    <p>When prompt injection requests <code>github.repository.delete</code>, Tetraveil returns <code>403 Forbidden</code>, aborts execution, and emits a Kubernetes Warning event (<code>kubectl get events --field-selector reason=UnauthorizedToolCall</code>).</p>
+
+    <h2>3. Scope GitHub Tokens &amp; Block Kernel Shell Escapes</h2>
+    <ul>
+      <li><strong>GitHub credentials:</strong> Use a fine-grained PAT or GitHub App token without <code>delete_repo</code> / Administration permissions.</li>
+      <li><strong>Automated Egress:</strong> Tetraveil synthesizes a Kubernetes <code>NetworkPolicy</code> restricting outbound connections to declared domains (<code>api.github.com</code>).</li>
+      <li><strong>Tetragon eBPF:</strong> If a hijacked agent tries to spawn <code>/bin/sh</code> or <code>curl</code>, Tetragon terminates the process in the Linux kernel (exit code 255).</li>
+    </ul>
+
+    <h2>Other Open-Source Options</h2>
+    <ul>
+      <li><strong>OPA (Open Policy Agent):</strong> Good fit if your team already writes Rego and builds custom sidecar middleware.</li>
+      <li><strong>agentgateway / ToolHive:</strong> Good fit if you need a dedicated MCP network proxy and server-side credential injection.</li>
+      <li><strong>Tetraveil:</strong> Best fit when you want one Kubernetes CRD unifying tool allowlists, egress NetworkPolicies, Tetragon eBPF, and drift remediation.</li>
+    </ul>
+  </div>
+</body>
+</html>

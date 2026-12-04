@@ -20,7 +20,7 @@ import (
 	"context"
 	"fmt"
 
-	securityv1alpha1 "github.com/KhalidNazih/aegis.git/api/v1alpha1"
+	securityv1alpha1 "github.com/KhalidNazih/tetraveil/api/v1alpha1"
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
@@ -238,9 +238,9 @@ func (r *AIWorkloadPolicyReconciler) buildTracingPolicy(policy *securityv1alpha1
 }
 
 // +kubebuilder:rbac:groups=cilium.io,resources=tracingpoliciesnamespaced,verbs=get;list;watch;create;update;patch;delete
-// +kubebuilder:rbac:groups=security.aegis.io,resources=aiworkloadpolicies,verbs=get;list;watch;create;update;patch;delete
-// +kubebuilder:rbac:groups=security.aegis.io,resources=aiworkloadpolicies/status,verbs=get;update;patch
-// +kubebuilder:rbac:groups=security.aegis.io,resources=aiworkloadpolicies/finalizers,verbs=update
+// +kubebuilder:rbac:groups=security.tetraveil.io,resources=aiworkloadpolicies,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=security.tetraveil.io,resources=aiworkloadpolicies/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=security.tetraveil.io,resources=aiworkloadpolicies/finalizers,verbs=update
 // +kubebuilder:rbac:groups=networking.k8s.io,resources=networkpolicies,verbs=get;list;watch;create;update;patch;delete
 // +kubebuilder:rbac:groups="",resources=events,verbs=create;patch
 
@@ -251,7 +251,7 @@ func (r *AIWorkloadPolicyReconciler) Reconcile(ctx context.Context, req ctrl.Req
 		return ctrl.Result{}, client.IgnoreNotFound(err)
 	}
 
-	fmt.Printf("AegisAI detected policy for AI workload %s in mode %s \n", policy.Spec.TargetNameSpace, policy.Spec.OperationalMode)
+	fmt.Printf("Tetraveil detected policy for AI workload %s in mode %s \n", policy.Spec.TargetNameSpace, policy.Spec.OperationalMode)
 
 	// NetworkPolicy
 	desiredNetPol := r.builNetworkPolicy(&policy) // holds the name the namespace and the egress rule
@@ -265,7 +265,7 @@ func (r *AIWorkloadPolicyReconciler) Reconcile(ctx context.Context, req ctrl.Req
 		if err := r.Create(ctx, desiredNetPol); err != nil { // The API server is unreachable or timed out!
 			return ctrl.Result{}, err
 		}
-		fmt.Printf("Aegis successfully enforced NetworkPolicy: %s in namespace %s\n", desiredNetPol.Name, desiredNetPol.Namespace)
+		fmt.Printf("Tetraveil successfully enforced NetworkPolicy: %s in namespace %s\n", desiredNetPol.Name, desiredNetPol.Namespace)
 	} else if err != nil { // Cluster crashed or connection broke during r.Get!.
 		return ctrl.Result{}, err
 	} else {
@@ -292,7 +292,7 @@ func (r *AIWorkloadPolicyReconciler) Reconcile(ctx context.Context, req ctrl.Req
 		if err := r.Create(ctx, desiredTP); err != nil {
 			return ctrl.Result{}, err
 		}
-		fmt.Printf("Aegis successfully enforced Tetragon TracingPolicy: %s in namespace %s\n", desiredTP.GetName(), desiredTP.GetNamespace())
+		fmt.Printf("Tetraveil successfully enforced Tetragon TracingPolicy: %s in namespace %s\n", desiredTP.GetName(), desiredTP.GetNamespace())
 	} else if err != nil {
 		return ctrl.Result{}, err
 	} else {

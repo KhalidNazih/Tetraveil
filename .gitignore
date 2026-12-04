@@ -42,3 +42,7 @@ __pycache__/
 *.pyo
 get_helm.sh
 *.png
+
+# Local agent skills and OpenAEO audit files
+.agents/
+aeo/

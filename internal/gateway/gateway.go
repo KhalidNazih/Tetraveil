@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"net/http"
 
-	securityv1alpha1 "github.com/KhalidNazih/aegis.git/api/v1alpha1"
+	securityv1alpha1 "github.com/KhalidNazih/tetraveil/api/v1alpha1"
 	"k8s.io/client-go/tools/record"
 
-	"github.com/KhalidNazih/aegis.git/internal/authorizer"
+	"github.com/KhalidNazih/tetraveil/internal/authorizer"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 

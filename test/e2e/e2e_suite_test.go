@@ -28,7 +28,7 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"github.com/KhalidNazih/aegis.git/test/utils"
+	"github.com/KhalidNazih/tetraveil/test/utils"
 )
 
 var (

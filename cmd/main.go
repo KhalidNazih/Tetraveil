@@ -25,9 +25,9 @@ import (
 	// to ensure that exec-entrypoint and run can make use of them.
 	_ "k8s.io/client-go/plugin/pkg/client/auth"
 
-	securityv1alpha1 "github.com/KhalidNazih/aegis.git/api/v1alpha1"
-	"github.com/KhalidNazih/aegis.git/internal/controller"
-	"github.com/KhalidNazih/aegis.git/internal/gateway"
+	securityv1alpha1 "github.com/KhalidNazih/tetraveil/api/v1alpha1"
+	"github.com/KhalidNazih/tetraveil/internal/controller"
+	"github.com/KhalidNazih/tetraveil/internal/gateway"
 	"k8s.io/apimachinery/pkg/runtime"
 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
@@ -164,7 +164,7 @@ func main() {
 		WebhookServer:          webhookServer,
 		HealthProbeBindAddress: probeAddr,
 		LeaderElection:         enableLeaderElection,
-		LeaderElectionID:       "5084ef9b.aegis.io",
+		LeaderElectionID:       "5084ef9b.tetraveil.io",
 		// LeaderElectionReleaseOnCancel defines if the leader should step down voluntarily
 		// when the Manager ends. This requires the binary to immediately end when the
 		// Manager is stopped, otherwise, this setting is unsafe. Setting this significantly
@@ -185,7 +185,7 @@ func main() {
 	if err := (&controller.AIWorkloadPolicyReconciler{
 		Client:   mgr.GetClient(),
 		Scheme:   mgr.GetScheme(),
-		Recorder: mgr.GetEventRecorderFor("aegis-controller"), //nolint:staticcheck
+		Recorder: mgr.GetEventRecorderFor("tetraveil-controller"), //nolint:staticcheck
 	}).SetupWithManager(mgr); err != nil {
 		setupLog.Error(err, "Failed to create controller", "controller", "aiworkloadpolicy")
 		os.Exit(1)
@@ -193,7 +193,7 @@ func main() {
 	// +kubebuilder:scaffold:builder
 	if err := mgr.Add(&gateway.Server{
 		Client:   mgr.GetClient(),
-		Recorder: mgr.GetEventRecorderFor("aegis-gateway"), //nolint:staticcheck
+		Recorder: mgr.GetEventRecorderFor("tetraveil-gateway"), //nolint:staticcheck
 	}); err != nil {
 		setupLog.Error(err, "Failed to set up gateway server")
 		os.Exit(1)
