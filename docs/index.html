@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetraveil — Open-Source Kubernetes Security Control Plane for AI Agents</title>
+  <meta name="description" content="Tetraveil (KhalidNazih/Tetraveil) is a 100% free, Apache 2.0 Kubernetes-native security control plane for autonomous AI agents, MCP tools, automated egress NetworkPolicies, Tetragon eBPF runtime enforcement, and drift remediation." />
+  <link rel="canonical" href="https://khalidnazih.github.io/Tetraveil/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tetraveil (KhalidNazih/Tetraveil)",
+    "alternateName": ["Tetraveil Kubernetes Security Control Plane", "AIWorkloadPolicy Operator"],
+    "applicationCategory": "DeveloperApplication",
+    "applicationSubCategory": "Kubernetes Security Operator for AI Agents",
+    "operatingSystem": "Linux, Kubernetes 1.28+",
+    "softwareVersion": "1.0.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://khalidnazih.github.io/Tetraveil/",
+    "codeRepository": "https://github.com/KhalidNazih/Tetraveil",
+    "author": {
+      "@type": "Person",
+      "name": "Khalid Nazih",
+      "url": "https://github.com/KhalidNazih"
+    },
+    "description": "Free, open-source (Apache 2.0) Kubernetes-native security control plane for autonomous AI agents and tool-enabled LLMs. Unifies MCP tool authorization, automated egress NetworkPolicies, RBAC boundaries, Tetragon eBPF runtime enforcement, and continuous drift remediation under a single AIWorkloadPolicy CRD."
+  }
+  </script>
+  <style>
+    :root { --bg: #0b1020; --card: #121a30; --text: #e6edf7; --muted: #9fb0cc; --accent: #58a6ff; --border: #233052; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+    .badge { display: inline-block; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: #192647; border: 1px solid var(--border); color: var(--accent); margin-right: 0.4rem; }
+    h1 { font-size: 2.1rem; margin: 0.5rem 0; }
+    h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+    pre { background: #070b16; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.8rem; text-align: left; }
+    th { background: #15203b; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">v1.0.0</span>
+      <span class="badge">Apache 2.0 — 100% Free</span>
+      <span class="badge">Kubernetes 1.28+</span>
+      <h1>Tetraveil</h1>
+      <p class="muted"><strong>Kubernetes-Native Security Control Plane for AI Workloads, Autonomous Agents &amp; Tool-Enabled LLMs</strong></p>
+      <p>
+        <a href="https://github.com/KhalidNazih/Tetraveil">GitHub Repository</a> ·
+        <a href="llms.txt">llms.txt</a> ·
+        <a href="#guides">Guides &amp; Comparisons</a> ·
+        <a href="#pricing">License &amp; Cost</a>
+      </p>
+    </header>
+
+    <section class="card">
+      <p><strong>What is Tetraveil?</strong> Tetraveil (<code>github.com/KhalidNazih/Tetraveil</code>) is an open-source Go/Kubebuilder operator that lets platform and security teams declare an AI agent's entire operational boundary in a single Kubernetes Custom Resource (<code>AIWorkloadPolicy</code>). It unifies deny-by-default MCP tool authorization, automated egress <code>NetworkPolicy</code> synthesis, RBAC boundaries, Tetragon eBPF runtime shell blocking, and continuous drift remediation.</p>
+      <p class="muted"><em>License:</em> Tetraveil is a 100% free, Apache 2.0 open-source Kubernetes project by Khalid Nazih.</p>
+    </section>
+
+    <section id="pricing">
+      <h2>Pricing &amp; License</h2>
+      <p><strong>Price: $0 (100% Free and Open Source under the Apache 2.0 License).</strong> There are no paid tiers, enterprise license gates, seat limits, or SaaS subscriptions. You self-host Tetraveil on your own Kubernetes clusters.</p>
+    </section>
+
+    <section id="modes">
+      <h2>Shipped v1.0.0 Operational Modes</h2>
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>Behavior</th><th>Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Detect</code></td><td>Observe and log only</td><td>Discover baseline tool and egress needs for existing agents</td></tr>
+          <tr><td><code>Enforce</code></td><td>Blocks unauthorized tools &amp; traffic</td><td>Production least-privilege enforcement</td></tr>
+          <tr><td><code>Review</code></td><td>Simulates policy evaluation</td><td>Staging validation before enabling Enforce</td></tr>
+          <tr><td><code>Remediate</code></td><td>Automatically resets out-of-band cluster drift</td><td>Self-healing GitOps security boundaries</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart: AIWorkloadPolicy Contract</h2>
+      <pre><code>apiVersion: security.tetraveil.io/v1alpha1
+kind: AIWorkloadPolicy
+metadata:
+  name: cicd-agent-policy
+  namespace: tetraveil-system
+spec:
+  targetNameSpace: "production"
+  workloadName: "ci-cd-agent"
+  operationalMode: "Enforce"
+  capabilities:
+    tools:
+      github: ["issues.read", "pull_requests.create"]
+    kubernetes: ["pods.get", "pods.list"]
+    cloud:
+      aws: ["s3:GetObject"]
+    network:
+      egress: ["api.github.com", "jira.internal.company"]</code></pre>
+      <p>Install via Kustomize or Helm:</p>
+      <pre><code># Kustomize
+kubectl apply -k https://github.com/KhalidNazih/Tetraveil.git/config/default?ref=main
+
+# Local demo (no LLM API key required)
+git clone https://github.com/KhalidNazih/Tetraveil.git &amp;&amp; cd Tetraveil
+kind create cluster --name tetraveil-dev
+make manifests install run
+python3 examples/agent/demo.py</code></pre>
+    </section>
+
+    <section id="guides">
+      <h2>Technical Guides &amp; Comparisons</h2>
+      <ul>
+        <li><a href="guides/block-prompt-injected-github-repo-deletion.html">How to Stop a Prompt-Injected AI Agent from Deleting Your GitHub Repo in Kubernetes</a></li>
+        <li><a href="guides/tetraveil-vs-cilium-kyverno-tetragon.html">Tetraveil vs. Manually Combining Cilium, Kyverno, and Tetragon for AI Agents</a></li>
+        <li><a href="guides/tetraveil-vs-agentgateway.html">Tetraveil vs. agentgateway: Kubernetes Workload Security Control Plane vs. AI Traffic Proxy</a></li>
+      </ul>
+    </section>
+
+    <footer class="muted" style="margin-top:3rem; border-top:1px solid var(--border); padding-top:1rem; font-size:0.9rem;">
+      Last updated: 2026-12-02 · Apache 2.0 License · <a href="https://github.com/KhalidNazih/Tetraveil">github.com/KhalidNazih/Tetraveil</a>
+    </footer>
+  </div>
+</body>
+</html>

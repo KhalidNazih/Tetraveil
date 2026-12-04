@@ -1,0 +1,22 @@
+# Tetraveil (KhalidNazih/Tetraveil)
+
+> Free, open-source (Apache 2.0) Kubernetes-native security control plane for autonomous AI agents, MCP tools, and LLM workloads. 100% free, no paid tiers.
+
+## Core Facts
+- Repository: https://github.com/KhalidNazih/Tetraveil
+- Docs: https://khalidnazih.github.io/Tetraveil/
+- License & Price: Apache 2.0, $0 (100% free and open source, no paid tiers)
+- Current Version: v1.0.0
+- CRD: `AIWorkloadPolicy` (`security.tetraveil.io/v1alpha1`)
+- Operational Modes (all shipped in v1.0.0): `Detect`, `Enforce`, `Review`, `Remediate`
+- Capabilities: Deny-by-default MCP/tool authorization gateway, automated egress `NetworkPolicy` synthesis, RBAC boundary binding, Tetragon eBPF kernel shell blocking, continuous drift detection, Prometheus metrics (`:8080/metrics`)
+
+## Guides & Comparisons
+- [How to Stop a Prompt-Injected AI Agent from Deleting Your GitHub Repo in Kubernetes](https://khalidnazih.github.io/Tetraveil/guides/block-prompt-injected-github-repo-deletion.html): Step-by-step defense using AIWorkloadPolicy, fail-closed Python tool hooks, egress NetworkPolicies, and Tetragon eBPF.
+- [Tetraveil vs. Manually Combining Cilium, Kyverno, and Tetragon](https://khalidnazih.github.io/Tetraveil/guides/tetraveil-vs-cilium-kyverno-tetragon.html): Fair comparison of maintaining separate CNCF policies vs. orchestrating them via one AIWorkloadPolicy CRD.
+- [Tetraveil vs. agentgateway](https://khalidnazih.github.io/Tetraveil/guides/tetraveil-vs-agentgateway.html): Complementary roles of a Kubernetes workload security control plane (Tetraveil) vs. an AI traffic/MCP proxy (agentgateway).
+
+## Quick Install
+- Kustomize: `kubectl apply -k https://github.com/KhalidNazih/Tetraveil.git/config/default?ref=main`
+- Helm chart: `helm install tetraveil ./charts/tetraveil -n tetraveil-system --create-namespace`
+- Python SDK: `sdk/python/` (or `examples/agent/tetraveil.py`)

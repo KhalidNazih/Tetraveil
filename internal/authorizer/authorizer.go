@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"slices"
 
-	securityv1alpha1 "github.com/KhalidNazih/aegis.git/api/v1alpha1"
+	securityv1alpha1 "github.com/KhalidNazih/tetraveil/api/v1alpha1"
 )
 
 type AuthorizationRequest struct {

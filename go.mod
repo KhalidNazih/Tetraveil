@@ -1,4 +1,4 @@
-module github.com/KhalidNazih/aegis.git
+module github.com/KhalidNazih/tetraveil
 
 go 1.26.0
 

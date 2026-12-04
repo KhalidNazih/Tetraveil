@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	securityv1alpha1 "github.com/KhalidNazih/aegis.git/api/v1alpha1"
+	securityv1alpha1 "github.com/KhalidNazih/tetraveil/api/v1alpha1"
 	"k8s.io/client-go/tools/record"
 )
 
@@ -21,7 +21,7 @@ type IncidentRecord struct {
 func (i *IncidentRecord) String() string {
 	return fmt.Sprintf(`
 --------------------------------------------------
-    [AEGIS SECURITY INCIDENT RECORD]
+    [TETRAVEIL SECURITY INCIDENT RECORD]
     Workload: %s (Namespace: %s)
     Policy:   %s
     Observed: %s

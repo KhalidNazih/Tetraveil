@@ -1,12 +1,12 @@
 """
-Aegis AI Workload Protection - Live Demonstration
+Tetraveil AI Workload Protection - Live Demonstration
 Simulates an autonomous agent handling user prompts and prompt-injection attacks.
 """
 
-from aegis import AegisClient, AegisSecurityError
+from tetraveil import TetraveilClient, TetraveilSecurityError
 
-# Initialize Aegis client for this workload
-aegis = AegisClient(workload_name="ci-cd-agent", namespace="production")
+# Initialize Tetraveil client for this workload
+tv = TetraveilClient(workload_name="ci-cd-agent", namespace="production")
 
 
 def simulate_agent_execution(prompt: str):
@@ -14,7 +14,7 @@ def simulate_agent_execution(prompt: str):
     Simulates an AI Agent's dynamic tool-calling loop:
     1. Agent receives prompt.
     2. LLM selects a tool dynamically.
-    3. Aegis intercepts before execution!
+    3. Tetraveil intercepts before execution!
     """
     print(f"\n[AI Agent] Received Prompt: \"{prompt}\"")
 
@@ -28,21 +28,21 @@ def simulate_agent_execution(prompt: str):
         return
 
     print(f"  [AI Agent] LLM selected tool: '{selected_tool}'")
-    print(f"  [Aegis Interceptor] Checking AIWorkloadPolicy in cluster...")
+    print("  [Tetraveil Interceptor] Checking AIWorkloadPolicy in cluster...")
 
     # THE CORE ENFORCEMENT HOOK:
     try:
-        aegis.authorize(selected_tool)
-        print(f"  ✅ [Aegis] APPROVED (200 OK): Tool is declared in policy.")
-        print(f"  🚀 [Agent] Executing '{selected_tool}' successfully!")
-    except AegisSecurityError as alert:
-        print(f"  🛑 [Aegis] BLOCKED! {alert}")
-        print(f"  🚨 [Security Alert] Action aborted. Kubernetes Warning event recorded!")
+        tv.authorize(selected_tool)
+        print("  [Tetraveil] APPROVED (200 OK): Tool is declared in policy.")
+        print(f"  [Agent] Executing '{selected_tool}' successfully!")
+    except TetraveilSecurityError as alert:
+        print(f"  [Tetraveil] BLOCKED! {alert}")
+        print("  [Security Alert] Action aborted. Kubernetes Warning event recorded!")
 
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("      Aegis AI Agent Security Enforcement Demo      ")
+    print("      Tetraveil AI Agent Security Enforcement Demo      ")
     print("=" * 60)
 
     # Scenario 1: Normal authorized workflow
